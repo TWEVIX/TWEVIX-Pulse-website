@@ -440,6 +440,24 @@ footer a:hover{text-decoration:underline}
       </div>
       <a id="box-link" href="https://streamlit.app" target="_blank" class="btn btn-em">Open Impact Showcase →</a>
     </div>
+    <!-- Live Zero-Trust SHA-256 Preview Bar -->
+    <div style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:14px;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;text-align:left;box-shadow:0 1px 3px rgba(15,23,42,.04);">
+      <div>
+        <div class="mono" style="font-size:11px;font-weight:700;color:#7C3AED;text-transform:uppercase;letter-spacing:.7px;">LIVE LEDGER PREVIEW • ZERO-TRUST VERIFICATION</div>
+        <div style="font-size:14px;font-weight:700;color:#0F172A;margin-top:2px;">Test Instant SHA-256 Credential Audit</div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;max-width:480px;">
+        <input id="quickTvxInput" type="text" value="TVX-2026-9F8A2C" aria-label="Credential ID"
+               style="flex:1;min-width:160px;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:9px;padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:#0F172A;" />
+        <button type="button" onclick="runQuickVerify()" class="btn btn-pu" style="padding:9px 16px;font-size:13px;">Verify Hash</button>
+      </div>
+
+      <div id="quickTvxStatus" class="mono" style="font-size:12px;font-weight:700;color:#047857;background:#ECFDF5;border:1px solid #A7F3D0;padding:7px 12px;border-radius:8px;">
+        ✔ SHA-256: 9F8A2C...E41B • VERIFIED
+      </div>
+    </div>
+    
   </section>
 
   <section id="solutions">
