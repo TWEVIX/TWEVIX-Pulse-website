@@ -534,7 +534,8 @@ footer a:hover{text-decoration:underline}
     <h3 style="font-size:22px;font-weight:800;color:#0F172A;margin-bottom:6px;">Start Your Plan or Diagnostic Pod</h3>
     <p style="font-size:14px;color:#475569;margin-bottom:20px;">Select your tier and share your operational goal. Our team responds within 24 hours.</p>
 
-    <form action="mailto:info.pulse@gmail.com" method="post" enctype="text/plain">
+    <form id="pulseLeadForm" onsubmit="submitPulseLead(event)">
+
       <div class="form-group">
         <label for="planSelect">Selected Plan</label>
         <select id="planSelect" name="Plan">
@@ -555,12 +556,58 @@ footer a:hover{text-decoration:underline}
         <label for="problemBrief">Operational Goal or Hiring Need</label>
         <textarea id="problemBrief" name="Objective" rows="3" placeholder="Briefly describe the profit leak, churn model, or analyst role you need..."></textarea>
       </div>
-      <button type="submit" class="btn btn-sk" style="width:100%;">Submit Request →</button>
+      <button type="submit" id="leadSubmitBtn" class="btn btn-sk" style="width:100%;">Submit Request →</button>
+      <div id="leadFormStatus" style="display:none;margin-top:14px;padding:12px 14px;border-radius:10px;font-size:13.5px;font-weight:600;text-align:center;"></div>
+
     </form>
   </div>
 </div>
 
 <script>
+const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw4cOAPDjsbkfcGaVnRHn5Z361Got4qy5mp6qfrtAoC9O3e7DtOfRinyafWzxZl1z9E/exec";
+
+async function submitPulseLead(event) {
+  event.preventDefault();
+  const btn = document.getElementById("leadSubmitBtn");
+  const status = document.getElementById("leadFormStatus");
+
+  const payload = {
+    plan: document.getElementById("planSelect").value,
+    organization: document.getElementById("orgName").value.trim(),
+    email: document.getElementById("workEmail").value.trim(),
+    objective: document.getElementById("problemBrief").value.trim()
+  };
+
+  btn.disabled = true;
+  btn.textContent = "Logging Request...";
+  status.style.display = "none";
+
+  try {
+    await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+
+    status.style.display = "block";
+    status.style.background = "#ECFDF5";
+    status.style.color = "#047857";
+    status.style.border = "1px solid #A7F3D0";
+    status.textContent = "✔ Request logged! Our team will respond to " + payload.email + " within 24 hours.";
+    document.getElementById("pulseLeadForm").reset();
+  } catch (error) {
+    status.style.display = "block";
+    status.style.background = "#FEF2F2";
+    status.style.color = "#B91C1C";
+    status.style.border = "1px solid #FECACA";
+    status.textContent = "⚠ Network error. Please email info.pulse@gmail.com directly.";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Submit Request →";
+  }
+}
+  
 const modes = {
   impact: {
     tag: '01 • Audited Solutions & Impact Telemetry',
