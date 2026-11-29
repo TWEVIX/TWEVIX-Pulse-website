@@ -385,6 +385,116 @@ footer a:hover{text-decoration:underline}
 
     <div class="pillar-grid">
       <div class="pillar-card">
+        <div class="icon-wrap" style="background:#ECFDF5;color:#059669;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+        </div>
+        <div class="pillar-title">Audited Impact Telemetry</div>
+        <div class="pillar-sub">Verified ROI &amp; Operational Outcomes</div>
+      </div>
+
+      <div class="pillar-card">
+        <img src="talent-grid.png" alt="Verified Data Talent" style="width:52px;height:52px;border-radius:12px;object-fit:cover;object-position:right top;border:1.5px solid #D97706;margin:0 auto 12px;display:block;" />
+        <div class="pillar-title">Verified Data Talent</div>
+        <div class="pillar-sub">Stackable 3–12+ Month Analysts</div>
+      </div>
+
+      <div class="pillar-card">
+        <div class="icon-wrap" style="background:#F0F9FF;color:#0284C7;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        </div>
+        <div class="pillar-title">SaaS &amp; Advisory Plans</div>
+        <div class="pillar-sub">On-Demand Problem Solving</div>
+      </div>
+
+      <div class="pillar-card">
+        <img src="certificate-badge.png" alt="Verified Certificate" style="width:70px;height:50px;border-radius:8px;object-fit:cover;border:1.5px solid #7C3AED;margin:0 auto 12px;display:block;" />
+        <div class="pillar-title">SHA-256 Audit &amp; Minting</div>
+        <div class="pillar-sub">Zero-Trust Credential Ledger</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button onclick="setMode('impact')" id="btn-impact" class="tab tab-tech active">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+        Audited Solutions &amp; Impact
+      </button>
+      <button onclick="setMode('talent')" id="btn-talent" class="tab tab-rec">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+        Hire Verified Analysts
+      </button>
+      <button onclick="setMode('saas')" id="btn-saas" class="tab tab-trn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline></svg>
+        Subscribe &amp; Solve Your Problem
+      </button>
+      <button onclick="setMode('audit')" id="btn-audit" class="tab tab-aud">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        SHA-256 Audit &amp; Minting
+      </button>
+    </div>
+
+    <div id="impact" class="box box-hi">
+      <div class="box-text">
+        <div id="box-tag" class="tag t-em">01 • Audited Solutions &amp; Impact Telemetry</div>
+        <h2 id="box-title">Verified Operational Outcomes &amp; ROI Case Telemetry</h2>
+        <p id="box-desc">Inspect anonymized real-world deployments across margin optimization, perishable waste reduction, demand forecasting, and operational risk mitigation—complete with audited before-and-after metrics and one-click solution deployment.</p>
+      </div>
+      <a id="box-link" href="https://streamlit.app" target="_blank" class="btn btn-em">Open Impact Showcase →</a>
+    </div>
+  </section>
+
+  <section id="solutions">
+    <div class="section-head">
+      <span>PLATFORM ARCHITECTURE</span>
+      <h2>Core Telemetry, Recruitment &amp; Verification Engines</h2>
+    </div>
+
+    <div id="talent" class="box">
+      <div class="box-text">
+        <span class="tag t-am">02 • HR-Tech Talent Sourcing</span>
+        <h3>
+          <img src="talent-grid.png" alt="Verified Analyst & Intern Directory" style="width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:right top;border:1.5px solid #D97706;" />
+          Verified Analyst &amp; Intern Directory
+        </h3>
+        <p>Recruit pre-vetted data scientists, analysts, and attachés featuring passport photos, verified technical skills with years of experience, and stackable 3-to-12+ month deployments—then connect via LinkedIn or request interviews.</p>
+      </div>
+      <a href="https://streamlit.app" target="_blank" class="btn btn-am">Browse Talent Directory →</a>
+    </div>
+
+    <div id="subscriptions" class="box">
+      <div class="box-text">
+        <span class="tag t-sk">03 • SaaS &amp; Advisory Plans</span>
+        <h3>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          Subscribe &amp; Solve Your Problem
+        </h3>
+        <p>Companies, organizations, and individuals select a tailored SaaS subscription or managed data science pod (<strong>$29/mo</strong> Individual Cohort • <strong>$99/mo</strong> Company Growth SaaS • <strong>$299/mo</strong> Enterprise Managed Pod) to solve operational challenges.</p>
+      </div>
+      <button type="button" onclick="openSubscribeModal('Company Growth SaaS ($99/mo)')" class="btn btn-sk">Subscribe Now →</button>
+    </div>
+
+    <div id="audit" class="box">
+      <div class="box-text">
+        <span class="tag t-pu">04 • Zero-Trust Verification</span>
+        <h3>
+          <img src="certificate-badge.png" alt="Trust SHA-256 Audit & Credential Minter" style="width:44px;height:32px;border-radius:6px;object-fit:cover;border:1.5px solid #7C3AED;" />
+          Trust SHA-256 Audit &amp; Credential Minter
+        </h3>
+        <p>Employers and academic institutions validate any <code>TVX-</code> credential ID in seconds by recomputing its cryptographic SHA-256 signature, while supervisors mint printable proof-of-work certificates.</p>
+      </div>
+      <a href="https://streamlit.app" target="_blank" class="btn btn-pu">Launch SHA-256 Auditor →</a>
+    </div>
+
+    <div class="box">
+      <div class="box-text">
+        <span class="tag t-em">Founder &amp; Lead Product Architect</span>
+        <h3>Willa Abraham • MSc Data Science for Business (University of Stirling, UK)</h3>
+        <p>Combining 5+ years of UK operational analytics experience with applied machine learning engineering and co-authored technical publications to build high-impact decision-intelligence and verified talent infrastructure.</p>
+      </div>
+      <a href="https://linkedin.com" target="_blank" class="btn btn-outline">Connect on LinkedIn →</a>
+    </div>
+  </section>
+</main>
+    
 <footer>
   <p><strong>TWEVIX PULSE™</strong> by <strong>Twevix™</strong> &nbsp;•&nbsp; Audited Impact • Talent Sourcing • SaaS &amp; SHA-256 Verification</p>
   <p style="margin-top:8px;">Direct Inquiries: <a href="mailto:info.pulse@gmail.com">info.pulse@gmail.com</a> &nbsp;•&nbsp; <a href="https://twevix-pulse-talent.streamlit.app/" target="_blank">Talent Platform</a> &nbsp;•&nbsp; <a href="https://techyatchlab.com" target="_blank">TechYatch Lab™</a></p>
