@@ -385,3 +385,138 @@ footer a:hover{text-decoration:underline}
 
     <div class="pillar-grid">
       <div class="pillar-card">
+<footer>
+  <p><strong>TWEVIX PULSE™</strong> by <strong>Twevix™</strong> &nbsp;•&nbsp; Audited Impact • Talent Sourcing • SaaS &amp; SHA-256 Verification</p>
+  <p style="margin-top:8px;">Direct Inquiries: <a href="mailto:info.pulse@gmail.com">info.pulse@gmail.com</a> &nbsp;•&nbsp; <a href="https://twevix-pulse-talent.streamlit.app/" target="_blank">Talent Platform</a> &nbsp;•&nbsp; <a href="https://techyatchlab.com" target="_blank">TechYatch Lab™</a></p>
+</footer>
+
+<!-- Subscription Modal -->
+<div id="subscribeModal" class="modal-overlay" onclick="if(event.target===this)closeSubscribeModal()">
+  <div class="modal-card">
+    <button type="button" class="modal-close" onclick="closeSubscribeModal()" aria-label="Close">&times;</button>
+    <span class="tag t-sk" style="margin-bottom:8px;">TWEVIX PULSE™ ONBOARDING</span>
+    <h3 style="font-size:22px;font-weight:800;color:#0F172A;margin-bottom:6px;">Start Your Plan or Diagnostic Pod</h3>
+    <p style="font-size:14px;color:#475569;margin-bottom:20px;">Select your tier and share your operational goal. Our team responds within 24 hours.</p>
+
+    <form action="mailto:info.pulse@gmail.com" method="post" enctype="text/plain">
+      <div class="form-group">
+        <label for="planSelect">Selected Plan</label>
+        <select id="planSelect" name="Plan">
+          <option value="Individual Cohort ($29/mo)">Individual Cohort — $29/mo (5-Case Lab + Internship Track)</option>
+          <option value="Company Growth SaaS ($99/mo)" selected>Company Growth SaaS — $99/mo (Diagnostic OS &amp; Telemetry)</option>
+          <option value="Enterprise Managed Pod ($299/mo)">Enterprise Managed Pod — $299/mo (Dedicated Verified Analyst Squad)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="orgName">Full Name / Company</label>
+        <input type="text" id="orgName" name="Organization" placeholder="e.g., Jane Doe / Acme Logistics Ltd" required />
+      </div>
+      <div class="form-group">
+        <label for="workEmail">Work Email</label>
+        <input type="email" id="workEmail" name="Email" placeholder="you@company.com" required />
+      </div>
+      <div class="form-group">
+        <label for="problemBrief">Operational Goal or Hiring Need</label>
+        <textarea id="problemBrief" name="Objective" rows="3" placeholder="Briefly describe the profit leak, churn model, or analyst role you need..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-sk" style="width:100%;">Submit Request →</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const modes = {
+  impact: {
+    tag: '01 • Audited Solutions & Impact Telemetry',
+    tagClass: 'tag t-em',
+    title: 'Verified Operational Outcomes & ROI Case Telemetry',
+    desc: 'Inspect anonymized real-world deployments across margin optimization, perishable waste reduction, demand forecasting, and operational risk mitigation—complete with audited before-and-after metrics and one-click solution deployment.',
+    btnText: 'Open Impact Showcase →',
+    btnClass: 'btn btn-em',
+    href: 'https://streamlit.app',
+    isModal: false
+  },
+  talent: {
+    tag: '02 • HR-Tech Talent Sourcing',
+    tagClass: 'tag t-am',
+    title: 'Verified Analyst & Intern Directory',
+    desc: 'Recruit pre-vetted data scientists, analysts, and attachés featuring passport photos, verified technical skills with years of experience, and stackable 3-to-12+ month deployments.',
+    btnText: 'Browse Talent Directory →',
+    btnClass: 'btn btn-am',
+    href: 'https://twevix-pulse-talent.streamlit.app/',
+    isModal: false
+  },
+  saas: {
+    tag: '03 • SaaS & Advisory Plans',
+    tagClass: 'tag t-sk',
+    title: 'Subscribe & Solve Your Operational Problem',
+    desc: 'Select a tailored SaaS subscription or managed data science pod ($29/mo Individual Cohort • $99/mo Company Growth SaaS • $299/mo Enterprise Managed Pod) to deploy audited solutions fast.',
+    btnText: 'Subscribe Now →',
+    btnClass: 'btn btn-sk',
+    href: 'javascript:void(0)',
+    isModal: true
+  },
+  audit: {
+    tag: '04 • Zero-Trust Verification',
+    tagClass: 'tag t-pu',
+    title: 'Trust SHA-256 Audit & Credential Minter',
+    desc: 'Validate any TVX- credential ID in seconds by recomputing its cryptographic SHA-256 signature, while supervisors mint printable proof-of-work certificates.',
+    btnText: 'Launch SHA-256 Auditor →',
+    btnClass: 'btn btn-pu',
+    href: 'https://twevix-pulse-verify.streamlit.app/',
+    isModal: false
+  }
+};
+
+function setMode(key) {
+  const m = modes[key];
+  if (!m) return;
+
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  const activeBtn = document.getElementById('btn-' + key);
+  if (activeBtn) activeBtn.classList.add('active');
+
+  const tagEl = document.getElementById('box-tag');
+  const titleEl = document.getElementById('box-title');
+  const descEl = document.getElementById('box-desc');
+  const linkEl = document.getElementById('box-link');
+
+  tagEl.className = m.tagClass;
+  tagEl.textContent = m.tag;
+  titleEl.textContent = m.title;
+  descEl.textContent = m.desc;
+  linkEl.textContent = m.btnText;
+  linkEl.className = m.btnClass;
+
+  if (m.isModal) {
+    linkEl.removeAttribute('target');
+    linkEl.href = 'javascript:void(0)';
+    linkEl.onclick = function() { openSubscribeModal('Company Growth SaaS ($99/mo)'); };
+  } else {
+    linkEl.onclick = null;
+    linkEl.href = m.href;
+    linkEl.target = '_blank';
+  }
+}
+
+function openSubscribeModal(planName) {
+  const modal = document.getElementById('subscribeModal');
+  const select = document.getElementById('planSelect');
+  if (select && planName) {
+    for (let i = 0; i < select.options.length; i++) {
+      if (select.options[i].value.includes(planName) || select.options[i].text.includes(planName)) {
+        select.selectedIndex = i;
+        break;
+      }
+    }
+  }
+  modal.classList.add('open');
+}
+
+function closeSubscribeModal() {
+  document.getElementById('subscribeModal').classList.remove('open');
+}
+</script>
+
+</body>
+</html>
